@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>प्रतापगढ़ चलो - विश्वकर्मा राजनीतिक अधिकार महासम्मेलन</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Tiro+Devanagari+Hindi:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles and enhanced animations */
+        body {
+            font-family: 'Inter', 'Tiro Devanagari Hindi', sans-serif;
+            background: linear-gradient(-45deg, #f87171, #fb923c, #34d399, #60a5fa);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow-x: hidden; /* Prevent horizontal scroll */
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Main card styling */
+        .main-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+
+        /* Animation classes */
+        .fade-in-up { animation: fadeInUp 1s ease-in-out forwards; opacity: 0; }
+        .zoom-in-scale { animation: zoomInScale 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards; }
+        
+        .delay-1 { animation-delay: 0.2s; }
+        .delay-2 { animation-delay: 0.6s; }
+        .delay-3 { animation-delay: 1.0s; }
+        .delay-4 { animation-delay: 1.4s; }
+        .delay-5 { animation-delay: 1.8s; }
+
+        @keyframes fadeInUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+        
+        @keyframes zoomInScale {
+            from { transform: scale(0.5); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        
+        /* Custom message box */
+        #messageBox {
+            transition: opacity 0.3s ease-in-out, transform 0.3s ease-in-out;
+        }
+
+        /* Confetti styles */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.7;
+            animation: fall 5s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <!-- ================================================== -->
+    <!-- APNA UPAR WALA ADVERTISEMENT SCRIPT YAHAN PASTE KAREN -->
+    <!-- ================================================== -->
+    <!-- Example: <script async src="..."></script> -->
+    <!-- ================================================== -->
+
+    <div class="main-card w-full max-w-md mx-auto rounded-2xl p-6 md:p-8 text-center text-white my-4">
+        
+        <!-- Heading -->
+        <h1 class="text-4xl md:text-5xl font-black tracking-wider fade-in-up delay-1" style="text-shadow: 2px 2px 8px rgba(0,0,0,0.6);">
+            प्रतापगढ़ चलो
+        </h1>
+
+        <!-- Image from poster with hover effect -->
+        <div class="my-6 zoom-in-scale delay-2">
+            <img src="https://i.postimg.cc/j5c8jjtz/IMG-20250822-WA0078.jpg" 
+                 alt="Vishwakarma Samaj Mahasammelan Poster" 
+                 class="rounded-lg shadow-xl w-full h-auto border-4 border-white transition-transform duration-300 hover:scale-105"
+                 onerror="this.onerror=null;this.src='https://placehold.co/600x400/ffffff/000000?text=Image+Not+Found';">
+        </div>
+
+        <!-- Slogan (Bada aur zyada visible) -->
+        <!-- VISIBILITY FIX: Changed text color to yellow and added a strong black text shadow -->
+        <h2 class="text-3xl md:text-4xl font-bold mb-6 fade-in-up delay-3 text-yellow-300" style="text-shadow: 2px 2px 5px rgba(0,0,0,0.8);">
+            विश्वकर्मा समाज की जय हो, हिस्सेदारी तय हो!
+        </h2>
+
+        <!-- Input Section -->
+        <div class="space-y-4 fade-in-up delay-4">
+            <p class="font-semibold text-lg">अपने नाम से लिंक बनाएं और आगे भेजें</p>
+            <input type="text" id="userName" placeholder="यहां अपना नाम लिखें" class="w-full px-4 py-3 bg-white/30 text-white placeholder-gray-200 border-2 border-white/50 rounded-lg focus:outline-none focus:ring-2 focus:ring-white focus:border-transparent transition duration-300">
+        </div>
+
+        <!-- Share Button -->
+        <div class="mt-6 fade-in-up delay-5">
+            <button id="shareButton" class="w-full bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg shadow-lg transform hover:scale-105 transition duration-300 flex items-center justify-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="feather feather-share-2"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+                <span>WhatsApp पर शेयर करें</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Custom Message Box -->
+    <div id="messageBox" class="fixed top-5 right-5 bg-red-500 text-white py-2 px-4 rounded-lg shadow-lg opacity-0 pointer-events-none transform translate-x-10">
+        <p id="messageText"></p>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- APNA NEECHE WALA ADVERTISEMENT SCRIPT YAHAN PASTE KAREN -->
+    <!-- ================================================== -->
+    <!-- Example: <script async src="..."></script> -->
+    <!-- ================================================== -->
+
+    <script>
+        const shareButton = document.getElementById('shareButton');
+        const userNameInput = document.getElementById('userName');
+        const messageBox = document.getElementById('messageBox');
+        const messageText = document.getElementById('messageText');
+
+        function showMessage(message) {
+            messageText.textContent = message;
+            messageBox.classList.remove('opacity-0', 'translate-x-10');
+            setTimeout(() => {
+                messageBox.classList.add('opacity-0', 'translate-x-10');
+            }, 3000);
+        }
+
+        function createConfetti() {
+            const colors = ['#f87171', '#fb923c', '#34d399', '#60a5fa', '#fcd34d', '#ec4899'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.top = Math.random() * -20 + 'vh';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                confetti.style.transform = `rotate(${Math.random() * 360}deg)`;
+                document.body.appendChild(confetti);
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        shareButton.addEventListener('click', () => {
+            const senderName = userNameInput.value.trim();
+            if (!senderName) {
+                showMessage('कृपया शेयर करने से पहले अपना नाम लिखें।');
+                userNameInput.focus();
+                return;
+            }
+            createConfetti();
+            const text = 
+`*${senderName}* ने आपके लिए विश्वकर्मा समाज की ओर से एक विशेष आमंत्रण भेजा है! 🙏
+
+🚩 *प्रतापगढ़ चलो!* 🚩
+
+विश्वकर्मा राजनीतिक अधिकार महासम्मेलन में शामिल होकर समाज को मजबूत बनाएं। 💪
+
+✊ *विश्वकर्मा समाज की जय हो, हिस्सेदारी तय हो!* ✊
+
+🗓️ *दिनांक:* 28 सितम्बर, दिन रविवार
+🕙 *समय:* सुबह 10 बजे
+📍 *स्थान:* सरकार गार्डन, भगवा चुंगी, प्रतापगढ़, उ०प्र०
+
+अपना नाम जोड़कर आगे भेजने के लिए नीचे दिए गए लिंक पर क्लिक करें 👇`;
+            const url = window.location.href;
+            const fullMessage = `${text}\n\n${url}`;
+            const encodedMessage = encodeURIComponent(fullMessage);
+            const whatsappUrl = `https://api.whatsapp.com/send?text=${encodedMessage}`;
+            setTimeout(() => {
+                window.open(whatsappUrl, '_blank');
+            }, 500);
+        });
+    </script>
+</body>
+</html>
